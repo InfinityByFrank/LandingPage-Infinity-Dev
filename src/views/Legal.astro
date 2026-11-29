@@ -1,0 +1,300 @@
+---
+import { Footer, LandingInteractions, NavBar } from "../components";
+import Layout from "../layouts/Layout.astro";
+
+interface Props {
+	lang: "es" | "en";
+	doc: "privacidad" | "terminos";
+}
+
+const { lang, doc } = Astro.props;
+const EMAIL = "contacto@infinitydev.agency";
+const UPDATED = { es: "29 de noviembre de 2026", en: "November 29, 2026" }[lang];
+
+const paths = {
+	privacidad: { es: "/privacidad/", en: "/en/privacy/" },
+	terminos: { es: "/terminos/", en: "/en/terms/" },
+};
+const alternates = paths[doc];
+
+type Section = { h: string; p: string[] };
+type Doc = { title: string; description: string; h1: string; intro: string; sections: Section[] };
+
+const docs: Record<"privacidad" | "terminos", Record<"es" | "en", Doc>> = {
+	privacidad: {
+		es: {
+			title: "Aviso de privacidad - Infinity by Frank",
+			description: "Qué datos recopila Infinity by Frank, para qué los usa y cómo puedes ejercer tus derechos.",
+			h1: "Aviso de privacidad",
+			intro:
+				"Infinity by Frank (en adelante, \"nosotros\") es responsable del tratamiento de los datos personales que nos compartes a través de este sitio y de nuestras herramientas, conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (México).",
+			sections: [
+				{
+					h: "Datos que recopilamos",
+					p: [
+						"Formulario de contacto: nombre, empresa (opcional), correo electrónico, el servicio que te interesa y tu mensaje.",
+						"Este sitio no usa cookies de publicidad ni herramientas de analítica. Para evitar spam usamos Cloudflare Turnstile, que puede procesar datos técnicos de tu navegador.",
+					],
+				},
+				{
+					h: "Para qué los usamos",
+					p: [
+						"Responder tu mensaje, preparar una cotización y darte seguimiento sobre el proyecto que nos pediste. No vendemos ni rentamos tus datos.",
+					],
+				},
+				{
+					h: "Con quién los compartimos",
+					p: [
+						"Solo con los proveedores que hacen funcionar el servicio: Cloudflare (alojamiento y antispam) y Resend (envío de correos). No los compartimos con terceros para fines propios de ellos.",
+					],
+				},
+				{
+					h: "Integraciones con redes sociales (TikTok, Instagram, Facebook)",
+					p: [
+						"Tenemos una herramienta interna con la que publicamos contenido en nuestras propias cuentas de TikTok, Instagram y Facebook. Cuando el titular de una cuenta la conecta, recibimos solo lo necesario para publicar: un identificador de la cuenta, su nombre público y los permisos (tokens) que la plataforma otorga.",
+						"Esos tokens se guardan con acceso restringido en el equipo de la agencia, no se comparten y se usan únicamente para subir los videos que el titular aprueba. No recopilamos datos de seguidores ni de otros usuarios.",
+						"Puedes revocar el acceso en cualquier momento desde la configuración de seguridad de cada plataforma o escribiéndonos; al hacerlo borramos los tokens guardados.",
+					],
+				},
+				{
+					h: "Cuánto tiempo los conservamos",
+					p: [
+						"Los mensajes de contacto se conservan mientras dure la relación comercial o hasta que pidas que los borremos. Los tokens de redes sociales se borran al desconectar la cuenta.",
+					],
+				},
+				{
+					h: "Tus derechos (ARCO)",
+					p: [
+						`Puedes pedir acceso, rectificación, cancelación u oposición al uso de tus datos, o revocar tu consentimiento, escribiendo a ${EMAIL}. Te respondemos en un plazo máximo de 20 días hábiles.`,
+					],
+				},
+				{
+					h: "Cambios a este aviso",
+					p: ["Si cambiamos este aviso, publicaremos la nueva versión en esta página con su fecha de actualización."],
+				},
+			],
+		},
+		en: {
+			title: "Privacy policy - Infinity by Frank",
+			description: "What data Infinity by Frank collects, how it is used and how to exercise your rights.",
+			h1: "Privacy policy",
+			intro:
+				"Infinity by Frank (\"we\") is responsible for the personal data you share with us through this website and our tools, in accordance with Mexico's Federal Law on the Protection of Personal Data Held by Private Parties.",
+			sections: [
+				{
+					h: "Data we collect",
+					p: [
+						"Contact form: name, company (optional), email address, the service you are interested in and your message.",
+						"This website does not use advertising cookies or analytics tools. We use Cloudflare Turnstile to prevent spam, which may process technical data from your browser.",
+					],
+				},
+				{
+					h: "How we use it",
+					p: ["To reply to your message, prepare a quote and follow up on the project you asked about. We do not sell or rent your data."],
+				},
+				{
+					h: "Who we share it with",
+					p: [
+						"Only with the providers that run the service: Cloudflare (hosting and anti-spam) and Resend (email delivery). We do not share it with third parties for their own purposes.",
+					],
+				},
+				{
+					h: "Social media integrations (TikTok, Instagram, Facebook)",
+					p: [
+						"We use an internal tool to publish content to our own TikTok, Instagram and Facebook accounts. When an account owner connects it, we receive only what is needed to publish: an account identifier, its public display name and the access tokens granted by the platform.",
+						"Those tokens are stored with restricted access on the agency's computer, are never shared, and are used only to upload videos the owner approves. We do not collect data about followers or any other users.",
+						"You can revoke access at any time from each platform's security settings or by writing to us; when you do, we delete the stored tokens.",
+					],
+				},
+				{
+					h: "Retention",
+					p: [
+						"Contact messages are kept for the duration of the business relationship or until you ask us to delete them. Social media tokens are deleted when the account is disconnected.",
+					],
+				},
+				{
+					h: "Your rights",
+					p: [
+						`You can request access, correction, deletion or objection to the use of your data, or withdraw your consent, by writing to ${EMAIL}. We reply within 20 business days at most.`,
+					],
+				},
+				{
+					h: "Changes",
+					p: ["If we change this policy, we will publish the new version on this page with its update date."],
+				},
+			],
+		},
+	},
+	terminos: {
+		es: {
+			title: "Términos de servicio - Infinity by Frank",
+			description: "Condiciones de uso del sitio y de las herramientas de Infinity by Frank.",
+			h1: "Términos de servicio",
+			intro:
+				"Al usar este sitio o nuestras herramientas aceptas estos términos. Si no estás de acuerdo, por favor no los uses.",
+			sections: [
+				{
+					h: "Quiénes somos",
+					p: ["Infinity by Frank es una agencia de desarrollo de software en México: apps web y móviles, servidores y dashboards a la medida."],
+				},
+				{
+					h: "Uso del sitio",
+					p: [
+						"El contenido del sitio es informativo. Los proyectos, alcances y tiempos de cada cliente se acuerdan por escrito en una propuesta o contrato aparte, que prevalece sobre estos términos.",
+						"No está permitido usar el sitio o el formulario para enviar spam, contenido ilegal o intentar dañar el servicio.",
+					],
+				},
+				{
+					h: "Herramienta de publicación en redes",
+					p: [
+						"Nuestra herramienta interna se usa solo para publicar contenido propio de la agencia en sus cuentas de TikTok, Instagram y Facebook. Cada publicación la revisa y aprueba el titular de la cuenta.",
+						"El uso de esas plataformas también está sujeto a sus propios términos (por ejemplo, los Términos de servicio de TikTok y las Condiciones de Meta).",
+					],
+				},
+				{
+					h: "Propiedad intelectual",
+					p: [
+						"El diseño, textos, logotipos y código de este sitio pertenecen a Infinity by Frank, salvo que se indique otra cosa. Los trabajos mostrados en el portafolio pertenecen a sus respectivos dueños y se muestran con permiso.",
+					],
+				},
+				{
+					h: "Responsabilidad",
+					p: [
+						"Hacemos lo posible por que el sitio esté disponible y la información sea correcta, pero no garantizamos que esté libre de errores o interrupciones.",
+					],
+				},
+				{
+					h: "Privacidad",
+					p: ["El tratamiento de tus datos se describe en nuestro aviso de privacidad."],
+				},
+				{
+					h: "Ley aplicable y contacto",
+					p: [
+						`Estos términos se rigen por las leyes de México. Para cualquier duda escríbenos a ${EMAIL}.`,
+					],
+				},
+			],
+		},
+		en: {
+			title: "Terms of service - Infinity by Frank",
+			description: "Terms of use for the Infinity by Frank website and tools.",
+			h1: "Terms of service",
+			intro: "By using this website or our tools you agree to these terms. If you do not agree, please do not use them.",
+			sections: [
+				{
+					h: "Who we are",
+					p: ["Infinity by Frank is a software development agency in Mexico: custom web and mobile apps, servers and dashboards."],
+				},
+				{
+					h: "Use of the website",
+					p: [
+						"The website content is informational. Each client's project, scope and timeline are agreed in writing in a separate proposal or contract, which prevails over these terms.",
+						"You may not use the website or the form to send spam, illegal content or try to harm the service.",
+					],
+				},
+				{
+					h: "Social media publishing tool",
+					p: [
+						"Our internal tool is used only to publish the agency's own content to its TikTok, Instagram and Facebook accounts. Every post is reviewed and approved by the account owner.",
+						"Use of those platforms is also subject to their own terms (for example, TikTok's Terms of Service and Meta's Terms).",
+					],
+				},
+				{
+					h: "Intellectual property",
+					p: [
+						"The design, text, logos and code of this website belong to Infinity by Frank unless stated otherwise. Portfolio work belongs to its respective owners and is shown with permission.",
+					],
+				},
+				{
+					h: "Liability",
+					p: ["We do our best to keep the website available and accurate, but we do not guarantee it will be error-free or uninterrupted."],
+				},
+				{
+					h: "Privacy",
+					p: ["How we handle your data is described in our privacy policy."],
+				},
+				{
+					h: "Governing law and contact",
+					p: [`These terms are governed by the laws of Mexico. For any questions write to ${EMAIL}.`],
+				},
+			],
+		},
+	},
+};
+
+const d = docs[doc][lang];
+const other = doc === "privacidad" ? "terminos" : "privacidad";
+const otherLabel = {
+	privacidad: { es: "Ver términos de servicio", en: "See terms of service" },
+	terminos: { es: "Ver aviso de privacidad", en: "See privacy policy" },
+}[doc][lang];
+---
+
+<Layout lang={lang} alternates={alternates} title={d.title} description={d.description} canonical={alternates[lang]} forms={false}>
+	<NavBar lang={lang} alternates={alternates} />
+
+	<main id="main" class="legal">
+		<div class="wrap">
+			<span class="eyebrow">{lang === "es" ? "Legal" : "Legal"}</span>
+			<h1>{d.h1}</h1>
+			<p class="legal-date">{lang === "es" ? "Última actualización" : "Last updated"}: {UPDATED}</p>
+			<p class="legal-intro">{d.intro}</p>
+			{
+				d.sections.map((s) => (
+					<section>
+						<h2>{s.h}</h2>
+						{s.p.map((t) => (
+							<p>{t}</p>
+						))}
+					</section>
+				))
+			}
+			<p class="legal-more"><a href={paths[other][lang]}>{otherLabel} →</a></p>
+		</div>
+	</main>
+
+	<Footer lang={lang} />
+
+	<LandingInteractions client:load />
+</Layout>
+
+<style is:global>
+	.legal {
+		padding: 170px 0 110px;
+	}
+	.legal .wrap {
+		max-width: 760px;
+	}
+	.legal h1 {
+		font-size: clamp(2.2rem, 5vw, 3.6rem);
+		margin-top: 16px;
+	}
+	.legal-date {
+		opacity: 0.6;
+		font-size: 0.9rem;
+		margin-top: 10px;
+	}
+	.legal-intro {
+		margin-top: 28px;
+		font-size: 1.08rem;
+	}
+	.legal section {
+		margin-top: 40px;
+	}
+	.legal h2 {
+		font-size: 1.35rem;
+		margin-bottom: 12px;
+	}
+	.legal section p {
+		line-height: 1.7;
+		margin-top: 10px;
+		opacity: 0.85;
+	}
+	.legal-more {
+		margin-top: 56px;
+	}
+	.legal-more a {
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+</style>

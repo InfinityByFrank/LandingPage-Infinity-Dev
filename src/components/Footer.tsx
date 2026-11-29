@@ -67,6 +67,12 @@ export const Footer = ({ lang = 'es' }: { lang?: Lang }) => {
           <div className="foot-col">
             <p className="fh"><span data-es>Contacto</span><span data-en>Contact</span></p>
             <a href="mailto:contacto@infinitydev.agency">contacto@infinitydev.agency</a>
+            <a href={lang === 'en' ? '/en/privacy/' : '/privacidad/'}
+            ><span data-es>Aviso de privacidad</span><span data-en>Privacy policy</span></a
+            >
+            <a href={lang === 'en' ? '/en/terms/' : '/terminos/'}
+            ><span data-es>Términos de servicio</span><span data-en>Terms of service</span></a
+            >
             <a href={`${p}/#contacto`}
             ><span data-es>Cotizar proyecto</span><span data-en
             >Get a quote</span
