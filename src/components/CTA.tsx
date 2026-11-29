@@ -165,6 +165,10 @@ export const CTA = () => {
                 <span data-es>Te respondemos en menos de 24 horas hábiles.</span
                 ><span data-en>We reply within 24 business hours.</span>
               </p>
+              <p className="form-note form-legal">
+                <span data-es>Al enviar aceptas nuestro <a href="/privacidad/">Aviso de privacidad</a>.</span
+                ><span data-en>By sending you accept our <a href="/en/privacy/">Privacy policy</a>.</span>
+              </p>
             </form>
             <div className="form-success" id="formSuccess">
               <div className="ico">

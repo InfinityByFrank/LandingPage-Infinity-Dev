@@ -8,8 +8,13 @@ interface Props {
 }
 
 const { lang, doc } = Astro.props;
+
+// Datos del responsable. DOMICILIO: completar antes de publicar.
+const RESPONSABLE = "Frank Giovanni Segura Huerta";
+const DOMICILIO = "";
 const EMAIL = "contacto@infinitydev.agency";
 const UPDATED = { es: "29 de noviembre de 2026", en: "November 29, 2026" }[lang];
+const domicilio = DOMICILIO || { es: "[domicilio pendiente]", en: "[address pending]" }[lang];
 
 const paths = {
 	privacidad: { es: "/privacidad/", en: "/en/privacy/" },
@@ -24,103 +29,143 @@ const docs: Record<"privacidad" | "terminos", Record<"es" | "en", Doc>> = {
 	privacidad: {
 		es: {
 			title: "Aviso de privacidad - Infinity by Frank",
-			description: "Qué datos recopila Infinity by Frank, para qué los usa y cómo puedes ejercer tus derechos.",
+			description: "Quién es responsable de tus datos en Infinity by Frank, qué datos usamos, para qué y cómo ejercer tus derechos.",
 			h1: "Aviso de privacidad",
-			intro:
-				"Infinity by Frank (en adelante, \"nosotros\") es responsable del tratamiento de los datos personales que nos compartes a través de este sitio y de nuestras herramientas, conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (México).",
+			intro: `${RESPONSABLE}, quien opera comercialmente como Infinity by Frank (en adelante, "nosotros"), con domicilio para oír y recibir notificaciones en ${domicilio}, es responsable del tratamiento de tus datos personales, conforme a la legislación mexicana de protección de datos personales en posesión de los particulares.`,
 			sections: [
 				{
-					h: "Datos que recopilamos",
+					h: "Datos que recabamos",
 					p: [
-						"Formulario de contacto: nombre, empresa (opcional), correo electrónico, el servicio que te interesa y tu mensaje.",
-						"Este sitio no usa cookies de publicidad ni herramientas de analítica. Para evitar spam usamos Cloudflare Turnstile, que puede procesar datos técnicos de tu navegador.",
+						"De clientes y personas que nos contactan: nombre, empresa, correo electrónico, teléfono o WhatsApp, el servicio que te interesa, tu mensaje y la información del proyecto que nos compartas.",
+						"De negocios a los que podríamos ofrecer nuestros servicios: nombre del negocio, giro, dirección, teléfono, sitio web y perfiles públicos en redes, obtenidos de fuentes de acceso público como directorios, mapas en línea y los propios sitios o redes del negocio.",
+						"Para cobros: los pagos con tarjeta los procesa Stripe. Nosotros no vemos ni guardamos los datos completos de tu tarjeta.",
+						"No recabamos datos personales sensibles (como salud, origen étnico, creencias religiosas, preferencias sexuales u opiniones políticas).",
 					],
 				},
 				{
-					h: "Para qué los usamos",
+					h: "Finalidades primarias (necesarias)",
 					p: [
-						"Responder tu mensaje, preparar una cotización y darte seguimiento sobre el proyecto que nos pediste. No vendemos ni rentamos tus datos.",
+						"Responder tus mensajes y preparar cotizaciones; elaborar propuestas y contratos; desarrollar, entregar y dar soporte a tu proyecto; facturar y cobrar; y cumplir obligaciones legales.",
 					],
 				},
 				{
-					h: "Con quién los compartimos",
+					h: "Finalidades secundarias (puedes negarte)",
 					p: [
-						"Solo con los proveedores que hacen funcionar el servicio: Cloudflare (alojamiento y antispam) y Resend (envío de correos). No los compartimos con terceros para fines propios de ellos.",
+						"Contactar por WhatsApp, correo o teléfono a negocios para presentarles una propuesta de servicios, y enviarte promociones, novedades o boletines.",
+						`Si no quieres que usemos tus datos para estas finalidades, responde "BAJA" al mensaje que recibas o escríbenos a ${EMAIL}. Negarte no afecta ningún servicio que tengas contratado con nosotros.`,
 					],
 				},
 				{
-					h: "Integraciones con redes sociales (TikTok, Instagram, Facebook)",
+					h: "Proveedores que nos ayudan (encargados)",
 					p: [
-						"Tenemos una herramienta interna con la que publicamos contenido en nuestras propias cuentas de TikTok, Instagram y Facebook. Cuando el titular de una cuenta la conecta, recibimos solo lo necesario para publicar: un identificador de la cuenta, su nombre público y los permisos (tokens) que la plataforma otorga.",
-						"Esos tokens se guardan con acceso restringido en el equipo de la agencia, no se comparten y se usan únicamente para subir los videos que el titular aprueba. No recopilamos datos de seguidores ni de otros usuarios.",
-						"Puedes revocar el acceso en cualquier momento desde la configuración de seguridad de cada plataforma o escribiéndonos; al hacerlo borramos los tokens guardados.",
+						"Compartimos datos solo con proveedores que los tratan por cuenta nuestra y bajo nuestras instrucciones: Cloudflare (alojamiento del sitio y antispam Turnstile), Resend (envío de correos), Stripe (procesamiento de pagos), Meta (WhatsApp, Instagram y Facebook) y TikTok (publicación de contenido propio), además de herramientas de búsqueda de información pública de negocios.",
+						"Algunos de estos proveedores tienen servidores fuera de México, por lo que tus datos pueden almacenarse en otros países con las protecciones que ellos ofrecen. No vendemos ni rentamos tus datos, ni los transferimos a terceros para fines propios de ellos, salvo que la ley lo exija.",
 					],
 				},
 				{
-					h: "Cuánto tiempo los conservamos",
+					h: "Integraciones con redes sociales",
 					p: [
-						"Los mensajes de contacto se conservan mientras dure la relación comercial o hasta que pidas que los borremos. Los tokens de redes sociales se borran al desconectar la cuenta.",
+						"Tenemos una herramienta interna con la que publicamos contenido en nuestras propias cuentas de TikTok, Instagram y Facebook. Al conectar una cuenta recibimos solo lo necesario para publicar: un identificador de la cuenta, su nombre público y los permisos (tokens) que otorga la plataforma.",
+						"Esos tokens se guardan con acceso restringido en el equipo de la agencia, no se comparten y se usan únicamente para subir los videos que el titular aprueba. No recabamos datos de seguidores ni de otros usuarios. Puedes revocar el acceso desde la configuración de cada plataforma o escribiéndonos; al hacerlo borramos los tokens.",
 					],
 				},
 				{
-					h: "Tus derechos (ARCO)",
+					h: "Cookies y tecnologías de rastreo",
 					p: [
-						`Puedes pedir acceso, rectificación, cancelación u oposición al uso de tus datos, o revocar tu consentimiento, escribiendo a ${EMAIL}. Te respondemos en un plazo máximo de 20 días hábiles.`,
+						"Este sitio no usa cookies de publicidad ni herramientas de analítica. Cloudflare Turnstile puede procesar datos técnicos de tu navegador únicamente para distinguir personas de bots.",
+					],
+				},
+				{
+					h: "Cuánto tiempo conservamos tus datos",
+					p: [
+						"Los datos de clientes se conservan mientras dure la relación y el tiempo que exijan las obligaciones fiscales. Los datos de prospectos se borran si nos lo pides o si no hay interés en un plazo razonable. Los tokens de redes sociales se borran al desconectar la cuenta.",
+					],
+				},
+				{
+					h: "Tus derechos ARCO y revocación del consentimiento",
+					p: [
+						`Puedes acceder a tus datos, rectificarlos, cancelarlos u oponerte a su uso, así como revocar tu consentimiento, enviando una solicitud a ${EMAIL}.`,
+						"Tu solicitud debe incluir: tu nombre y un medio para responderte; una copia de tu identificación (o la de tu representante y el documento que lo acredite); los datos a los que se refiere y el derecho que quieres ejercer; y cualquier dato que nos ayude a localizarlos.",
+						"Te responderemos en un máximo de 20 días hábiles y, si procede, haremos efectivo el cambio dentro de los 15 días hábiles siguientes.",
+					],
+				},
+				{
+					h: "Cómo limitar el uso de tus datos",
+					p: [
+						`Además de lo anterior, puedes pedirnos dejar de enviarte mensajes respondiendo "BAJA" o escribiendo a ${EMAIL}; te agregaremos a nuestra lista interna de exclusión. También puedes inscribirte en el Registro Público para Evitar Publicidad (REPEP) de la Profeco.`,
 					],
 				},
 				{
 					h: "Cambios a este aviso",
-					p: ["Si cambiamos este aviso, publicaremos la nueva versión en esta página con su fecha de actualización."],
+					p: ["Cualquier cambio se publicará en esta página con su nueva fecha de actualización."],
 				},
 			],
 		},
 		en: {
 			title: "Privacy policy - Infinity by Frank",
-			description: "What data Infinity by Frank collects, how it is used and how to exercise your rights.",
+			description: "Who is responsible for your data at Infinity by Frank, what we use, why, and how to exercise your rights.",
 			h1: "Privacy policy",
-			intro:
-				"Infinity by Frank (\"we\") is responsible for the personal data you share with us through this website and our tools, in accordance with Mexico's Federal Law on the Protection of Personal Data Held by Private Parties.",
+			intro: `${RESPONSABLE}, doing business as Infinity by Frank ("we"), with an address for notices at ${domicilio}, is responsible for the processing of your personal data under Mexican personal data protection law.`,
 			sections: [
 				{
 					h: "Data we collect",
 					p: [
-						"Contact form: name, company (optional), email address, the service you are interested in and your message.",
-						"This website does not use advertising cookies or analytics tools. We use Cloudflare Turnstile to prevent spam, which may process technical data from your browser.",
+						"From clients and people who contact us: name, company, email, phone or WhatsApp, the service you are interested in, your message and any project information you share.",
+						"From businesses we may offer our services to: business name, category, address, phone, website and public social profiles, taken from publicly available sources such as directories, online maps and the business's own website or social media.",
+						"For payments: card payments are processed by Stripe. We never see or store your full card details.",
+						"We do not collect sensitive personal data (such as health, ethnic origin, religious beliefs, sexual orientation or political opinions).",
 					],
 				},
 				{
-					h: "How we use it",
-					p: ["To reply to your message, prepare a quote and follow up on the project you asked about. We do not sell or rent your data."],
+					h: "Primary purposes (required)",
+					p: ["Replying to your messages and preparing quotes; drafting proposals and contracts; building, delivering and supporting your project; invoicing and billing; and complying with legal obligations."],
 				},
 				{
-					h: "Who we share it with",
+					h: "Secondary purposes (you can opt out)",
 					p: [
-						"Only with the providers that run the service: Cloudflare (hosting and anti-spam) and Resend (email delivery). We do not share it with third parties for their own purposes.",
+						"Contacting businesses by WhatsApp, email or phone to present a service proposal, and sending you promotions, news or newsletters.",
+						`If you do not want your data used for these purposes, reply "STOP" to the message you receive or write to ${EMAIL}. Opting out does not affect any service you have hired from us.`,
 					],
 				},
 				{
-					h: "Social media integrations (TikTok, Instagram, Facebook)",
+					h: "Providers that help us (processors)",
 					p: [
-						"We use an internal tool to publish content to our own TikTok, Instagram and Facebook accounts. When an account owner connects it, we receive only what is needed to publish: an account identifier, its public display name and the access tokens granted by the platform.",
-						"Those tokens are stored with restricted access on the agency's computer, are never shared, and are used only to upload videos the owner approves. We do not collect data about followers or any other users.",
-						"You can revoke access at any time from each platform's security settings or by writing to us; when you do, we delete the stored tokens.",
+						"We share data only with providers that process it on our behalf and under our instructions: Cloudflare (website hosting and Turnstile anti-spam), Resend (email delivery), Stripe (payment processing), Meta (WhatsApp, Instagram and Facebook) and TikTok (publishing our own content), plus tools that search public business information.",
+						"Some of these providers have servers outside Mexico, so your data may be stored in other countries under the protections they offer. We do not sell or rent your data or transfer it to third parties for their own purposes, unless required by law.",
 					],
+				},
+				{
+					h: "Social media integrations",
+					p: [
+						"We use an internal tool to publish content to our own TikTok, Instagram and Facebook accounts. When an account is connected we receive only what is needed to publish: an account identifier, its public display name and the access tokens granted by the platform.",
+						"Those tokens are stored with restricted access on the agency's computer, are never shared, and are used only to upload videos the owner approves. We do not collect data about followers or other users. You can revoke access from each platform's settings or by writing to us; when you do, we delete the tokens.",
+					],
+				},
+				{
+					h: "Cookies and tracking",
+					p: ["This website does not use advertising cookies or analytics tools. Cloudflare Turnstile may process technical data from your browser only to tell people from bots."],
 				},
 				{
 					h: "Retention",
 					p: [
-						"Contact messages are kept for the duration of the business relationship or until you ask us to delete them. Social media tokens are deleted when the account is disconnected.",
+						"Client data is kept for the duration of the relationship and as long as tax obligations require. Prospect data is deleted on request or when there is no interest within a reasonable time. Social media tokens are deleted when the account is disconnected.",
 					],
 				},
 				{
-					h: "Your rights",
+					h: "Your rights and withdrawing consent",
 					p: [
-						`You can request access, correction, deletion or objection to the use of your data, or withdraw your consent, by writing to ${EMAIL}. We reply within 20 business days at most.`,
+						`You can access, correct, delete or object to the use of your data, and withdraw your consent, by sending a request to ${EMAIL}.`,
+						"Your request must include: your name and a way to reply to you; a copy of your ID (or your representative's, with proof of representation); the data concerned and the right you want to exercise; and anything that helps us locate it.",
+						"We will reply within 20 business days and, if applicable, carry out the change within the following 15 business days.",
 					],
+				},
+				{
+					h: "How to limit the use of your data",
+					p: [`You can ask us to stop messaging you by replying "STOP" or writing to ${EMAIL}; we will add you to our internal exclusion list.`],
 				},
 				{
 					h: "Changes",
-					p: ["If we change this policy, we will publish the new version on this page with its update date."],
+					p: ["Any change will be published on this page with its new update date."],
 				},
 			],
 		},
@@ -128,39 +173,86 @@ const docs: Record<"privacidad" | "terminos", Record<"es" | "en", Doc>> = {
 	terminos: {
 		es: {
 			title: "Términos de servicio - Infinity by Frank",
-			description: "Condiciones de uso del sitio y de las herramientas de Infinity by Frank.",
+			description: "Condiciones del sitio y de los servicios de desarrollo de Infinity by Frank.",
 			h1: "Términos de servicio",
-			intro:
-				"Al usar este sitio o nuestras herramientas aceptas estos términos. Si no estás de acuerdo, por favor no los uses.",
+			intro: `Estos términos regulan el uso de este sitio y los servicios que ofrece ${RESPONSABLE}, quien opera comercialmente como Infinity by Frank. Al usar el sitio o contratar un servicio los aceptas.`,
 			sections: [
 				{
-					h: "Quiénes somos",
-					p: ["Infinity by Frank es una agencia de desarrollo de software en México: apps web y móviles, servidores y dashboards a la medida."],
+					h: "Servicios",
+					p: [
+						"Diseñamos y desarrollamos software a la medida: sitios y aplicaciones web, apps móviles, servidores y dashboards, así como servicios relacionados de mantenimiento y soporte.",
+					],
 				},
 				{
-					h: "Uso del sitio",
+					h: "Cotizaciones y propuestas",
 					p: [
-						"El contenido del sitio es informativo. Los proyectos, alcances y tiempos de cada cliente se acuerdan por escrito en una propuesta o contrato aparte, que prevalece sobre estos términos.",
-						"No está permitido usar el sitio o el formulario para enviar spam, contenido ilegal o intentar dañar el servicio.",
+						"Cada proyecto se define en una propuesta por escrito con su alcance, entregables, tiempos y costo. Las cotizaciones tienen la vigencia que indiquen y no obligan a ninguna parte hasta que se aceptan por escrito.",
+						"Si la propuesta o contrato de un proyecto dice algo distinto a estos términos, prevalece lo que diga la propuesta o el contrato.",
+					],
+				},
+				{
+					h: "Pagos",
+					p: [
+						"Por lo general se paga un anticipo de entre 30 % y 50 % para iniciar y el resto por etapas o a la entrega, según lo acordado en cada propuesta. Los pagos pueden hacerse mediante Stripe u otros medios que indiquemos.",
+						"El trabajo arranca al recibir el anticipo. Si un pago se retrasa, podemos pausar el proyecto hasta regularizarlo.",
+					],
+				},
+				{
+					h: "Cambios de alcance",
+					p: ["Lo que no esté en la propuesta se cotiza aparte. Los cambios pueden modificar el costo y la fecha de entrega, y se confirman por escrito antes de hacerse."],
+				},
+				{
+					h: "Lo que necesitamos del cliente",
+					p: [
+						"Entregar a tiempo la información, textos, imágenes y accesos que requiera el proyecto, y responder las revisiones. Los retrasos en esto mueven las fechas de entrega.",
+						"El cliente garantiza que tiene los derechos sobre el material que nos entrega (logotipos, fotos, textos) y es responsable del contenido que publique.",
+					],
+				},
+				{
+					h: "Propiedad de lo entregado",
+					p: [
+						"Al liquidar el pago total, el cliente recibe la propiedad del diseño y el código desarrollados específicamente para su proyecto. Las herramientas, librerías y componentes propios o de código abierto que usamos se licencian para su uso dentro del proyecto.",
+						"Podemos mostrar el proyecto en nuestro portafolio, salvo que se acuerde confidencialidad por escrito.",
+					],
+				},
+				{
+					h: "Servicios de terceros",
+					p: [
+						"Dominios, alojamiento, tiendas de apps (App Store, Google Play), pasarelas de pago y otros servicios externos tienen sus propios términos y costos, que corren por cuenta del cliente salvo que se acuerde otra cosa. No somos responsables de sus cambios, fallas o decisiones.",
+					],
+				},
+				{
+					h: "Garantía y soporte",
+					p: [
+						"Corregimos sin costo los errores de lo que entregamos durante el periodo de garantía que indique la propuesta. La garantía no cubre cambios hechos por terceros, nuevas funciones ni fallas de servicios externos. El soporte y mantenimiento posteriores se contratan aparte.",
+					],
+				},
+				{
+					h: "Confidencialidad",
+					p: ["Tratamos como confidencial la información de tu negocio que nos compartas y la usamos solo para el proyecto."],
+				},
+				{
+					h: "Cancelación",
+					p: [
+						"Cualquiera de las partes puede cancelar un proyecto avisando por escrito. En ese caso se paga el trabajo realizado hasta la fecha y el anticipo cubre ese avance; las condiciones específicas se fijan en cada propuesta.",
 					],
 				},
 				{
 					h: "Herramienta de publicación en redes",
 					p: [
-						"Nuestra herramienta interna se usa solo para publicar contenido propio de la agencia en sus cuentas de TikTok, Instagram y Facebook. Cada publicación la revisa y aprueba el titular de la cuenta.",
-						"El uso de esas plataformas también está sujeto a sus propios términos (por ejemplo, los Términos de servicio de TikTok y las Condiciones de Meta).",
+						"Nuestra herramienta interna se usa solo para publicar contenido propio de la agencia en sus cuentas de TikTok, Instagram y Facebook. Cada publicación la revisa y aprueba el titular de la cuenta. El uso de esas plataformas también está sujeto a sus propios términos.",
 					],
 				},
 				{
-					h: "Propiedad intelectual",
+					h: "Uso del sitio y propiedad intelectual",
 					p: [
-						"El diseño, textos, logotipos y código de este sitio pertenecen a Infinity by Frank, salvo que se indique otra cosa. Los trabajos mostrados en el portafolio pertenecen a sus respectivos dueños y se muestran con permiso.",
+						"El diseño, textos, logotipos y código de este sitio pertenecen a Infinity by Frank. No está permitido usar el sitio o el formulario para enviar spam, contenido ilegal o intentar dañar el servicio.",
 					],
 				},
 				{
 					h: "Responsabilidad",
 					p: [
-						"Hacemos lo posible por que el sitio esté disponible y la información sea correcta, pero no garantizamos que esté libre de errores o interrupciones.",
+						"Hacemos nuestro mejor esfuerzo para entregar software de calidad, pero no garantizamos resultados comerciales específicos. Nuestra responsabilidad total por un proyecto no excede lo pagado por ese proyecto.",
 					],
 				},
 				{
@@ -168,54 +260,78 @@ const docs: Record<"privacidad" | "terminos", Record<"es" | "en", Doc>> = {
 					p: ["El tratamiento de tus datos se describe en nuestro aviso de privacidad."],
 				},
 				{
-					h: "Ley aplicable y contacto",
+					h: "Ley aplicable y jurisdicción",
 					p: [
-						`Estos términos se rigen por las leyes de México. Para cualquier duda escríbenos a ${EMAIL}.`,
+						`Estos términos se rigen por las leyes de los Estados Unidos Mexicanos. Para cualquier controversia, las partes se someten a los tribunales de la Ciudad de México. Contacto: ${EMAIL}.`,
 					],
 				},
 			],
 		},
 		en: {
 			title: "Terms of service - Infinity by Frank",
-			description: "Terms of use for the Infinity by Frank website and tools.",
+			description: "Terms for the Infinity by Frank website and development services.",
 			h1: "Terms of service",
-			intro: "By using this website or our tools you agree to these terms. If you do not agree, please do not use them.",
+			intro: `These terms govern the use of this website and the services offered by ${RESPONSABLE}, doing business as Infinity by Frank. By using the website or hiring a service you accept them.`,
 			sections: [
+				{ h: "Services", p: ["We design and build custom software: websites and web apps, mobile apps, servers and dashboards, plus related maintenance and support."] },
 				{
-					h: "Who we are",
-					p: ["Infinity by Frank is a software development agency in Mexico: custom web and mobile apps, servers and dashboards."],
+					h: "Quotes and proposals",
+					p: [
+						"Each project is defined in a written proposal with its scope, deliverables, timeline and price. Quotes are valid for the period they state and bind no one until accepted in writing.",
+						"If a project's proposal or contract differs from these terms, the proposal or contract prevails.",
+					],
 				},
 				{
-					h: "Use of the website",
+					h: "Payments",
 					p: [
-						"The website content is informational. Each client's project, scope and timeline are agreed in writing in a separate proposal or contract, which prevails over these terms.",
-						"You may not use the website or the form to send spam, illegal content or try to harm the service.",
+						"A deposit of 30% to 50% is usually paid to start, with the rest paid by milestones or on delivery as agreed in each proposal. Payments may be made through Stripe or other methods we indicate.",
+						"Work starts once the deposit is received. If a payment is late, we may pause the project until it is settled.",
 					],
+				},
+				{ h: "Scope changes", p: ["Anything outside the proposal is quoted separately. Changes may affect price and delivery date and are confirmed in writing before being made."] },
+				{
+					h: "What we need from the client",
+					p: [
+						"Timely delivery of the information, text, images and access the project needs, and timely feedback on reviews. Delays here move delivery dates.",
+						"The client warrants it holds the rights to the material it provides (logos, photos, text) and is responsible for the content it publishes.",
+					],
+				},
+				{
+					h: "Ownership of deliverables",
+					p: [
+						"Once paid in full, the client owns the design and code built specifically for its project. Our own tools, libraries and components, and open-source software, are licensed for use within the project.",
+						"We may show the project in our portfolio unless confidentiality is agreed in writing.",
+					],
+				},
+				{
+					h: "Third-party services",
+					p: ["Domains, hosting, app stores (App Store, Google Play), payment gateways and other external services have their own terms and costs, paid by the client unless agreed otherwise. We are not responsible for their changes, outages or decisions."],
+				},
+				{
+					h: "Warranty and support",
+					p: ["We fix defects in what we deliver at no cost during the warranty period stated in the proposal. The warranty does not cover changes made by others, new features or failures of external services. Later support and maintenance are hired separately."],
+				},
+				{ h: "Confidentiality", p: ["We treat the business information you share with us as confidential and use it only for the project."] },
+				{
+					h: "Cancellation",
+					p: ["Either party may cancel a project with written notice. Work done to date is paid and the deposit covers that progress; specific conditions are set in each proposal."],
 				},
 				{
 					h: "Social media publishing tool",
-					p: [
-						"Our internal tool is used only to publish the agency's own content to its TikTok, Instagram and Facebook accounts. Every post is reviewed and approved by the account owner.",
-						"Use of those platforms is also subject to their own terms (for example, TikTok's Terms of Service and Meta's Terms).",
-					],
+					p: ["Our internal tool is used only to publish the agency's own content to its TikTok, Instagram and Facebook accounts. Every post is reviewed and approved by the account owner. Use of those platforms is also subject to their own terms."],
 				},
 				{
-					h: "Intellectual property",
-					p: [
-						"The design, text, logos and code of this website belong to Infinity by Frank unless stated otherwise. Portfolio work belongs to its respective owners and is shown with permission.",
-					],
+					h: "Use of the website and intellectual property",
+					p: ["The design, text, logos and code of this website belong to Infinity by Frank. You may not use the website or form to send spam, illegal content or try to harm the service."],
 				},
 				{
 					h: "Liability",
-					p: ["We do our best to keep the website available and accurate, but we do not guarantee it will be error-free or uninterrupted."],
+					p: ["We do our best to deliver quality software, but we do not guarantee specific business results. Our total liability for a project does not exceed the amount paid for that project."],
 				},
+				{ h: "Privacy", p: ["How we handle your data is described in our privacy policy."] },
 				{
-					h: "Privacy",
-					p: ["How we handle your data is described in our privacy policy."],
-				},
-				{
-					h: "Governing law and contact",
-					p: [`These terms are governed by the laws of Mexico. For any questions write to ${EMAIL}.`],
+					h: "Governing law and jurisdiction",
+					p: [`These terms are governed by the laws of Mexico. Any dispute will be submitted to the courts of Mexico City. Contact: ${EMAIL}.`],
 				},
 			],
 		},
@@ -235,7 +351,7 @@ const otherLabel = {
 
 	<main id="main" class="legal">
 		<div class="wrap">
-			<span class="eyebrow">{lang === "es" ? "Legal" : "Legal"}</span>
+			<span class="eyebrow">Legal</span>
 			<h1>{d.h1}</h1>
 			<p class="legal-date">{lang === "es" ? "Última actualización" : "Last updated"}: {UPDATED}</p>
 			<p class="legal-intro">{d.intro}</p>
